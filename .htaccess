@@ -1,0 +1,16 @@
+# Disable directory listing
+
+Options -Indexes
+
+# Block sensitive files
+
+<FilesMatch "^(\.env|\.gitignore|composer\.(json|lock))$">
+Require all denied
+</FilesMatch>
+
+# Block access to sensitive directories
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.git|vendor|config)(/|$) - [F,L]
+</IfModule>
