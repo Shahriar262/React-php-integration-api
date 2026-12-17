@@ -1,6 +1,6 @@
 <?php
 
-header("Access-Control-Allow-Origin: http://localhost:5173");
+header("Access-Control-Allow-Origin: http://localhost:3000");
 
 require_once __DIR__ . '/../config/database.php';
 
@@ -11,7 +11,9 @@ try {
     $sql = "SELECT products.*, categories.name as category
     from products
     left join categories
-    on products.category_id = categories.id";
+    on products.category_id = categories.id
+    ORDER BY products.created_at DESC, products.id DESC";
+
     $res = $pdo->query($sql);
     $row = $res->fetchAll(PDO::FETCH_ASSOC);
 
@@ -59,3 +61,5 @@ try {
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();
 }
+
+?>

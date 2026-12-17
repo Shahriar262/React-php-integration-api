@@ -1,16 +1,16 @@
-# Disable directory listing
-
 Options -Indexes
 
-# Block sensitive files
-
 <FilesMatch "^(\.env|\.gitignore|composer\.(json|lock))$">
-Require all denied
+    Require all denied
 </FilesMatch>
-
-# Block access to sensitive directories
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
     RewriteRule ^(\.git|vendor|config)(/|$) - [F,L]
+
+    RewriteRule ^products/?$ index.php?url=products [QSA,L]
+    RewriteRule ^products/store/?$ index.php?url=products/store [QSA,L]
+    RewriteRule ^categories/?$ index.php?url=categories [QSA,L]
+    RewriteRule ^products/([0-9]+)/?$ index.php?url=products&id=$1 [QSA,L]
 </IfModule>
